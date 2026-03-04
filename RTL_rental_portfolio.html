@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTL rental | Sound & Light</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f0f0f;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: rgba(0,0,0,0.9);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 55px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00c3ff;
+        }
+
+        /* HERO */
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+            url("https://images.unsplash.com/photo-1514525253161-7a46d19cd819");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            margin: 20px 0;
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: #00c3ff;
+            color: black;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 40px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            padding: 110px 0;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .dark {
+            background: #141414;
+        }
+
+        /* GRID */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background: #1c1c1c;
+            padding: 35px;
+            border-radius: 18px;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px rgba(0,195,255,0.3);
+        }
+
+        .card strong {
+            color: #00c3ff;
+        }
+
+        /* ABOUT */
+
+        .about-text {
+            max-width: 800px;
+            margin: 20px auto;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        /* COUNTER */
+
+        .stats {
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat h3 {
+            font-size: 3rem;
+            color: #00c3ff;
+        }
+
+        .stat p {
+            margin-top: 10px;
+            color: #aaa;
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 20px;
+            text-align: left;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* SOCIALS */
+
+        .socials {
+            margin-top: 25px;
+        }
+
+        .socials a {
+            display: inline-block;
+            margin: 0 15px;
+            padding: 10px 20px;
+            border: 2px solid #00c3ff;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #00c3ff;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .socials a:hover {
+            background: #00c3ff;
+            color: black;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        /* LIGHTBOX */
+
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 12px;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .lightbox-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 20px;
+        }
+
+        #prev { left: 20px; }
+        #next { right: 20px; }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes zoomIn {
+            from {transform: scale(0.8);}
+            to {transform: scale(1);}
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <img src="logo.png" alt="RTL rental logo" class="logo">
+        <nav>
+            <a href="#onas">O nás</a>
+            <a href="#sluzby">Služby</a>
+            <a href="#technika">Technika</a>
+            <a href="#galeria">Galéria</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>RTL RENTAL</h1>
+        <p>Profesionálne ozvučenie • Svetelný dizajn • Event technika</p>
+        <a href="#kontakt" class="btn">Vyžiadať ponuku</a>
+    </div>
+</section>
+
+<section id="onas" class="section">
+    <div class="container">
+        <h2>O nás</h2>
+
+        <p class="about-text">
+            Zabezpečujeme hudobnú produkciu na spoločenských a kultúrnych akciách od roku 1996.
+            Máme za sebou množstvo svadieb, plesov, rodinných osláv, stužkových slávnosti a firemných akcií.
+            Zameriavame sa aj na ozvučenie a osvetlenie malých a stredných spoločenských a kultúrnych akcií.
+            Náš hudobný archív uspokojí všetky vekové kategórie
+            (ľudovky, slovensko-české hity, repete hity, hudba 70-80-90 rokov až po súčasne hity).
+            Pri svojej práci využívame ozvučovaciu a osvetľovaciu techniku renomovaných svetových značiek.
+            Každoročne navštevujeme hudobné veľtrhy (Prolight+Sound – Frankfurt, Plasa Show – London, ISE - Barclóna) .
+            Náš tým tvorí 5 členov: </p>
+
+        <p> <strong>DJ/OSVETĽOVAČ</strong> - TOMÁŠ </p>
+        <p><strong>OSVETĽOVAČ</strong> - JAKUB </p>
+        <p> <strong>ZVUKÁR</strong> - TOMÁŠ</p>
+        <p> <strong> DJ </strong> - ROMAN  </p>
+
+        <p class="about-text">
+            Pracujeme s technológiami ako <strong>MA Lighting grandMA2</strong>
+            a <strong>Yamaha DM3</strong>, ktoré nám umožňujú priniesť
+            moderný zvuk a dynamickú svetelnú show.
+        </p>
+
+        <div class="stats">
+            <div class="stat">
+                <h3 class="counter" data-target="1000">0</h3>
+                <p>Realizovaných eventov</p>
+            </div>
+
+            <div class="stat">
+                <h3 class="counter" data-target="30">0</h3>
+                <p>Rokov skúseností</p>
+            </div>
+
+            <div class="stat">
+                <h3 class="counter" data-target="100">0</h3>
+                <p>% Spokojných klientov</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="sluzby" class="section dark">
+    <div class="container">
+        <h2>Naše služby</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Ozvučenie podujatí</h3>
+                <p>Kompletné technické zabezpečenie plesov, svadieb, koncertov a firemných eventov.</p>
+            </div>
+            <div class="card">
+                <h3>Scénické osvetlenie</h3>
+                <p>Moderné LED technológie, moving heads a dynamické svetelné show.</p>
+            </div>
+            <div class="card">
+                <h3>Kompletná produkcia</h3>
+                <p>Návrh, inštalácia, obsluha a realizácia podujatí.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="technika" class="section">
+    <div class="container">
+        <h2>Naša technika</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Svetelné riadenie</h3>
+                <p><strong>MA Lighting grandMA2</strong></p>
+            </div>
+
+            <div class="card">
+                <h3>Zvuková réžia</h3>
+                <p><strong>Yamaha DM3</strong></p>
+            </div>
+
+            <div class="card">
+                <h3>Event technika</h3>
+                <p><strong>Moving heads, LED wash a PA systémy</strong> </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="galeria" class="section dark">
+    <div class="container">
+        <h2>Galéria realizácií</h2>
+
+        <div class="gallery">
+
+            <div class="gallery-item">
+                <img src="images/ples1.jpg" class="lightbox-img">
+                <img src="images/ples2.jpg" class="lightbox-img">
+                <img src="images/ples3.jpg" class="lightbox-img">
+                <div class="gallery-overlay">
+                    <h3>Vianočný koncert ZUŠ</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/event2.jpg" class="lightbox-img">
+                <div class="gallery-overlay">
+                    <h3>Koncert</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/event3.jpg" class="lightbox-img">
+                <div class="gallery-overlay">
+                    <h3>Firemný event</h3>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="kontakt" class="section">
+    <div class="container">
+        <h2>Kontakt</h2>
+        <p>Email: info@rtlrental.sk</p>
+        <p>Tel: +421 XXX XXX XXX</p>
+
+        <div class="socials">
+            <a href="https://www.instagram.com/jakubnovotny7544/">Instagram</a>
+            <a href="https://www.facebook.com/lunakovci">Facebook</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 RTL rental – Sound & Light
+</footer>
+
+<script>
+    const counters = document.querySelectorAll('.counter');
+
+    const animateCounters = () => {
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const increment = target / 200;
+
+            const updateCounter = () => {
+                const current = +counter.innerText;
+                if (current < target) {
+                    counter.innerText = Math.ceil(current + increment);
+                    setTimeout(updateCounter, 10);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+
+            updateCounter();
+        });
+    };
+
+    let triggered = false;
+
+    window.addEventListener('scroll', () => {
+        const section = document.querySelector('#onas');
+        const sectionTop = section.offsetTop - 400;
+
+        if (!triggered && window.scrollY > sectionTop) {
+            animateCounters();
+            triggered = true;
+        }
+    });
+</script>
+<!-- LIGHTBOX -->
+<div id="lightbox">
+    <button class="lightbox-btn" id="prev">❮</button>
+    <img src="">
+    <button class="lightbox-btn" id="next">❯</button>
+</div>
+
+<script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+    const images = document.querySelectorAll(".lightbox-img");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
+
+    let currentIndex = 0;
+
+    function showImage(index) {
+        lightboxImg.src = images[index].src;
+    }
+
+    images.forEach((img, index) => {
+        img.addEventListener("click", () => {
+            currentIndex = index;
+            showImage(currentIndex);
+            lightbox.style.display = "flex";
+        });
+    });
+
+    nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currentIndex = (currentIndex + 1) % images.length;
+        showImage(currentIndex);
+    });
+
+    prevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        showImage(currentIndex);
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (lightbox.style.display === "flex") {
+            if (e.key === "ArrowRight") nextBtn.click();
+            if (e.key === "ArrowLeft") prevBtn.click();
+            if (e.key === "Escape") lightbox.style.display = "none";
+        }
+    });
+
+    lightbox.addEventListener("click", () => {
+        lightbox.style.display = "none";
+    });
+
+    /* SWIPE */
+    let startX = 0;
+
+    lightbox.addEventListener("touchstart", e => {
+        startX = e.touches[0].clientX;
+    });
+
+    lightbox.addEventListener("touchend", e => {
+        let endX = e.changedTouches[0].clientX;
+        if (startX - endX > 50) nextBtn.click();
+        if (endX - startX > 50) prevBtn.click();
+    });
+</script>
+</body>
+</html>
